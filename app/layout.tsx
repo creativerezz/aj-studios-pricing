@@ -22,6 +22,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ajstudios.com"),
   title: "AJ Studios — Wedding Investment Calculator",
   description:
     "30 years. 850+ South Asian weddings across Southern California. Build your custom coverage package.",
