@@ -4,7 +4,7 @@ import { z } from "zod";
 export const env = createEnv({
   server: {
     RESEND_API_KEY: z.string().min(1),
-    INQUIRY_TO_EMAIL: z.string().email(),
+    INQUIRY_TO_EMAIL: z.string().min(1),
   },
   client: {},
   runtimeEnv: {
