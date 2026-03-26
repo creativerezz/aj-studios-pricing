@@ -11,8 +11,8 @@ import { InquiryForm } from "@/components/inquiry-form";
 // ── Types ──────────────────────────────────────────────────────────────────
 
 type CoverageKey = "photo" | "video" | "both";
-type EventKey = "sangeet" | "mehndi" | "haldi" | "engagement" | "baraat";
-type AddonKey = "second" | "drone" | "album" | "sde" | "rush" | "prints";
+type EventKey = "sangeet" | "mehndi" | "haldi" | "engagement";
+type AddonKey = "second" | "drone" | "album" | "sde" | "rush" | "prints" | "pixieset";
 
 interface PriceRange {
   low: number;
@@ -34,7 +34,7 @@ const EVENT_PRICES: Record<
   sangeet: {
     label: "Sangeet / Garba Night",
     description: "Music & dance celebration",
-    hours: "5–8 hrs",
+    hours: "Up to 8 hrs",
     photo: { low: 1500, high: 2200 },
     video: { low: 1200, high: 1800 },
     both: { low: 2200, high: 3200 },
@@ -42,7 +42,7 @@ const EVENT_PRICES: Record<
   mehndi: {
     label: "Mehndi Night",
     description: "Henna ceremony",
-    hours: "4–6 hrs",
+    hours: "Up to 6 hrs",
     photo: { low: 800, high: 1200 },
     video: { low: 600, high: 900 },
     both: { low: 1200, high: 1800 },
@@ -50,7 +50,7 @@ const EVENT_PRICES: Record<
   haldi: {
     label: "Haldi Ceremony",
     description: "Turmeric ritual",
-    hours: "2–4 hrs",
+    hours: "Up to 4 hrs",
     photo: { low: 600, high: 900 },
     video: { low: 500, high: 750 },
     both: { low: 900, high: 1400 },
@@ -58,18 +58,10 @@ const EVENT_PRICES: Record<
   engagement: {
     label: "Engagement Session",
     description: "Pre-wedding portraits",
-    hours: "2 hrs",
+    hours: "Up to 2 hrs",
     photo: { low: 800, high: 1200 },
     video: { low: 600, high: 900 },
     both: { low: 1200, high: 1800 },
-  },
-  baraat: {
-    label: "Baraat Procession",
-    description: "Groom's arrival",
-    hours: "1–2 hrs",
-    photo: { low: 500, high: 750 },
-    video: { low: 400, high: 600 },
-    both: { low: 750, high: 1100 },
   },
 };
 
@@ -83,6 +75,7 @@ const ADDON_PRICES: Record<
   sde: { low: 750, high: 1000, label: "Same-Day Edit", description: "Highlight reel at reception" },
   rush: { low: 500, high: 500, label: "Rush Delivery", description: "2-week turnaround" },
   prints: { low: 800, high: 1100, label: "Fine Art Prints", description: "Gallery-ready set of 5" },
+  pixieset: { low: 200, high: 400, label: "Pixieset Set Gallery", description: "Online gallery delivery and sharing" },
 };
 
 // ── Helpers ───────────────────────────────────────────────────────────────
@@ -155,7 +148,11 @@ export function PricingCalculator() {
   function toggleEvent(key: EventKey) {
     setEvents((prev) => {
       const next = new Set(prev);
-      next.has(key) ? next.delete(key) : next.add(key);
+      if (next.has(key)) {
+        next.delete(key);
+      } else {
+        next.add(key);
+      }
       return next;
     });
   }
@@ -163,7 +160,11 @@ export function PricingCalculator() {
   function toggleAddon(key: AddonKey) {
     setAddons((prev) => {
       const next = new Set(prev);
-      next.has(key) ? next.delete(key) : next.add(key);
+      if (next.has(key)) {
+        next.delete(key);
+      } else {
+        next.add(key);
+      }
       return next;
     });
   }
@@ -269,7 +270,7 @@ export function PricingCalculator() {
                     <div className="text-[15px] font-medium leading-tight">
                       Ceremony &amp; Reception
                     </div>
-                    <div className="text-[12px] text-muted-foreground">Main wedding day · Full coverage · Always included</div>
+                    <div className="text-[12px] text-muted-foreground">Main wedding day (includes Baraat) · Full coverage · Always included</div>
                   </div>
                   <span className="text-[12px] font-medium text-primary shrink-0">Included</span>
                 </div>
